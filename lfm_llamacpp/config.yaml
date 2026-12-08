@@ -1,0 +1,47 @@
+# Home Assistant app configuration
+# Reference: https://developers.home-assistant.io/docs/apps/configuration
+name: "LFM2.5 Local Chat (llama.cpp)"
+version: "0.1.0"
+slug: lfm_llamacpp
+description: "Private text chat with Liquid AI's LFM2.5-1.2B-Instruct, running locally with llama.cpp. No cloud."
+arch:
+  - amd64
+startup: application
+# Not started with Home Assistant by default: the model needs about 1.5 to 2 GB of RAM.
+# Switch "Start on boot" on in the app page if you want it always available.
+boot: manual
+# Port 8081, not 8080, so that this app can be installed next to the Qwen3.5 app
+# of the same family (that one uses 8080). The same number is used inside the
+# container, so the address is the same whether you come from the LAN or from
+# another app.
+ports:
+  8081/tcp: 8081
+ports_description:
+  8081/tcp: "Web chat UI and OpenAI-compatible API"
+webui: "http://[HOST]:[PORT:8081]"
+# The model file is large and can be downloaded again, so keep it out of HA backups.
+backup_exclude:
+  - "*.gguf"
+  - "*.part"
+options:
+  model_repo: "LiquidAI/LFM2.5-1.2B-Instruct-GGUF"
+  model_file: "LFM2.5-1.2B-Instruct-Q8_0.gguf"
+  context_size: 8192
+  threads: 2
+  prompt_cache_mb: 256
+  # 0 = keep the model loaded. An unloaded model has to be loaded again by the
+  # next request, which can push that request past Home Assistant's 5 minute limit.
+  idle_sleep_seconds: 0
+  self_test: true
+schema:
+  model_repo: "str"
+  model_file: "str"
+  context_size: "int(512,32768)"
+  threads: "int(1,16)"
+  prompt_cache_mb: "int(0,8192)"
+  idle_sleep_seconds: "int(0,86400)"
+  self_test: "bool"
+  temperature: "float(0,2)?"
+  top_p: "float(0,1)?"
+  api_key: "password?"
+  extra_args: "str?"
