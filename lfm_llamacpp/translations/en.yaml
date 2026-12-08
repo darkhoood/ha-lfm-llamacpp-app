@@ -1,0 +1,65 @@
+configuration:
+  model_repo:
+    name: Model repository
+    description: >-
+      Hugging Face repository that holds the GGUF model file, written as
+      owner/name. Only change this to use a different model.
+  model_file:
+    name: Model file
+    description: >-
+      Name of the .gguf file inside that repository.
+      LFM2.5-1.2B-Instruct-Q8_0.gguf (1.25 GB) is closest to the original
+      quality. LFM2.5-1.2B-Instruct-QAD-Q4_0.gguf (0.70 GB) and
+      LFM2.5-1.2B-Instruct-Q4_K_M.gguf (0.73 GB) need less memory. The file is
+      downloaded once, on the first start.
+  context_size:
+    name: Context size (tokens)
+    description: >-
+      How much text (question and chat history) the model can keep in mind.
+      Larger values use a little more RAM.
+  threads:
+    name: CPU threads
+    description: >-
+      CPU threads used for generation. Use 1 to leave a core free for Home
+      Assistant on a dual-core machine (slower answers).
+  prompt_cache_mb:
+    name: Prompt cache (MiB)
+    description: >-
+      RAM used to cache earlier prompts. The llama.cpp default of 8192 MiB is
+      far too large for a small machine. 0 turns the cache off.
+  idle_sleep_seconds:
+    name: Unload after idle (seconds)
+    description: >-
+      Unload the model from RAM after this many seconds without requests. It
+      is loaded again by the next request, which then takes longer. 0 keeps
+      the model loaded (recommended while Home Assistant waits at most 5
+      minutes for an answer).
+  self_test:
+    name: Self-test at start
+    description: >-
+      Once the server is ready, send one small test question and show in the
+      log whether it worked and how fast it was. Takes about a minute of CPU
+      time on a slow machine, once per start.
+  temperature:
+    name: Temperature (optional)
+    description: >-
+      Leave empty for the value recommended by Liquid AI (0.1). Home Assistant
+      sends its own value unless "Recommended model settings" is turned off in
+      the agent settings.
+  top_p:
+    name: Top-p (optional)
+    description: >-
+      Leave empty for 1.0 (no top-p filtering), which suits the recommended
+      settings.
+  api_key:
+    name: API key (optional)
+    description: >-
+      If set, API clients must send it as a Bearer token. Enter the same key
+      in the settings of the web chat page.
+  extra_args:
+    name: Extra llama-server arguments (optional)
+    description: >-
+      Advanced. Extra command-line arguments for llama-server, separated by
+      spaces (no quoting).
+network:
+  8081/tcp: Web chat UI and OpenAI-compatible API
